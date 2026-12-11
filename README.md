@@ -4,7 +4,7 @@ Create a private Spotify playlist from a setlist.fm concert. Search for a concer
 
 ## Requirements
 
-- Python 3.10 or later.
+- Python 3.10 or later, managed with [conda](https://docs.conda.io/) (Miniconda or Anaconda).
 - A [setlist.fm API key](https://api.setlist.fm/docs). Its API is free for non-commercial projects; review the current terms and attribution requirements.
 - A [Spotify developer application](https://developer.spotify.com/dashboard) with Web API access. Spotify currently requires the owner of a development-mode app to have an active Premium subscription; development-mode access and user limits apply. See the [Spotify migration guide](https://developer.spotify.com/documentation/web-api/tutorials/february-2026-migration-guide).
 - A browser on the same machine and an available loopback port 8888.
@@ -16,8 +16,8 @@ Register `http://127.0.0.1:8888/callback` as a redirect URI in the Spotify app d
 From this directory:
 
 ```sh
-python3 -m venv .venv
-. .venv/bin/activate
+conda create -n setlist-spotify python=3.12
+conda activate setlist-spotify
 python -m pip install .
 export SETLIST_FM_API_KEY='your-setlist-fm-api-key'
 export SPOTIFY_CLIENT_ID='your-spotify-client-id'
@@ -26,8 +26,8 @@ export SPOTIFY_CLIENT_ID='your-spotify-client-id'
 On Windows PowerShell, activate the environment and configure credentials instead with:
 
 ```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
+conda create -n setlist-spotify python=3.12
+conda activate setlist-spotify
 python -m pip install .
 $env:SETLIST_FM_API_KEY = 'your-setlist-fm-api-key'
 $env:SPOTIFY_CLIENT_ID = 'your-spotify-client-id'
